@@ -1,9 +1,13 @@
 /**
- * The Diya Card — an issued pass, in the visitor-gallery language: serif
- * wordmark, monospace field labels, a serial number, a signature line, and a
+ * The Diya Card — an issued pass, in the visitor-gallery language: the Ganga
+ * Tiram logo, monospace field labels, a serial number, a signature line, and a
  * dotted flame ornament. Four festival colours rotate by diya number. The
  * canvas renderer in DiyaCardDownload draws the same design as a PNG.
  */
+
+import { wordmarkFont } from "@/components/BricxLogo";
+import { GangaTiramMark } from "@/components/GangaTiramMark";
+import { cn } from "@/lib/utils";
 
 export const CARD_PALETTE = [
   { bg: "#c66a1b", ink: "#fdf3e3" }, // marigold
@@ -51,11 +55,20 @@ export function DiyaCard({
         <path strokeWidth="2.5" d="M64,236 C88,246 112,246 136,236" />
       </svg>
 
-      {/* Top row: wordmark + event */}
+      {/* Top row: logo + event */}
       <div className="relative flex items-start justify-between gap-3">
-        <p className="font-serif text-2xl leading-none tracking-tight sm:text-[27px]">
-          Ganga Tiram
-        </p>
+        <div aria-label="Ganga Tiram" role="img" className="flex items-center gap-2">
+          <GangaTiramMark className="size-9 shrink-0 sm:size-10" />
+          <p
+            className={cn(
+              wordmarkFont.className,
+              "flex flex-col text-lg leading-[0.92] tracking-[-0.01em] sm:text-xl",
+            )}
+          >
+            <span>Ganga</span>
+            <span>Tiram</span>
+          </p>
+        </div>
         <p className="text-right font-mono text-[9px] uppercase leading-[1.5] tracking-[0.12em] opacity-80 sm:text-[10px]">
           Dev Deepawali
           <br />

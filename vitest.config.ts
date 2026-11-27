@@ -29,7 +29,13 @@ function staticImageDataPlugin(): Plugin {
 
 export default defineConfig({
   plugins: [staticImageDataPlugin()],
-  resolve: { alias: { "@": path.resolve(__dirname) } },
+  resolve: {
+    alias: {
+      "@": path.resolve(__dirname),
+      "next/font/local": path.resolve(__dirname, "test/next-font.ts"),
+      "next/font/google": path.resolve(__dirname, "test/next-font.ts"),
+    },
+  },
   test: {
     environment: "node",
     globals: true,
