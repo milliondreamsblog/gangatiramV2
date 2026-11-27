@@ -22,6 +22,7 @@ const TARGETS = [
   "work/cards/environment.png",
   "event/lamps-varanasi.png",
   "event/lamps-haridwar.png",
+  "event/diya-offering.png",
   "services/sq/birth-gomukh.png",
   "services/sq/naming-rishikesh.png",
   "services/sq/testing-haridwar.png",

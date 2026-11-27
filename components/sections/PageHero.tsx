@@ -22,6 +22,13 @@ type PageHeroProps =
   | {
       variant: "photo";
       image: string;
+      /** Focal point for the crop, e.g. `object-[50%_70%]`. */
+      imageClassName?: string;
+      /** Small corner label, e.g. "Illustration" for non-documentary art. */
+      imageNote?: string;
+      /** `split` puts the headline at the top and the CTAs at the bottom below
+       *  lg, keeping a subject in the middle of the image clear. */
+      layout?: "stack" | "split";
       eyebrow: string;
       headline: string;
       cta?: { label: string; href: string };
@@ -79,15 +86,22 @@ function LightHero({
 
 function PhotoHero({
   image,
+  imageClassName,
+  imageNote,
+  layout = "stack",
   eyebrow,
   headline,
   cta,
 }: {
   image: string;
+  imageClassName?: string;
+  imageNote?: string;
+  layout?: "stack" | "split";
   eyebrow: string;
   headline: string;
   cta?: { label: string; href: string };
 }) {
+  const split = layout === "split";
   return (
     <section className="relative aspect-[1440/900] max-h-svh min-h-[560px] w-full overflow-hidden bg-black">
       <Image
@@ -96,19 +110,36 @@ function PhotoHero({
         fill
         priority
         sizes="100vw"
-        className="photo-grade object-cover"
+        className={cn("photo-grade object-cover", imageClassName)}
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/10" />
+      <div
+        className={cn(
+          "absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/10",
+          split && "max-lg:bg-gradient-to-b max-lg:from-black/60 max-lg:via-black/5 max-lg:to-black/40",
+        )}
+      />
+      {imageNote && (
+        <span className="absolute bottom-3 right-4 text-[11px] tracking-[0.02em] text-white/60 md:right-10">
+          {imageNote}
+        </span>
+      )}
 
-      <div className="absolute inset-x-0 bottom-0">
-        <div className="mx-auto w-full max-w-[1800px] px-5 pb-12 md:px-10 md:pb-16">
-          <div className="max-w-[780px]">
-            <span className="inline-flex items-center rounded-full bg-black px-3 py-1.5 text-sm tracking-[-0.01em] text-white">
-              {eyebrow}
-            </span>
-            <h1 className="mt-6 text-[clamp(2.25rem,4.7vw,58px)] font-normal leading-[1.02] tracking-[-0.02em] text-white">
-              {headline}
-            </h1>
+      <div className={cn("absolute inset-x-0 bottom-0", split && "top-0 lg:top-auto")}>
+        <div
+          className={cn(
+            "mx-auto w-full max-w-[1800px] px-5 pb-12 md:px-10 md:pb-16",
+            split && "flex h-full flex-col pt-24 lg:block lg:h-auto lg:pt-0",
+          )}
+        >
+          <div className={cn("max-w-[780px]", split && "flex grow flex-col justify-between lg:block")}>
+            <div>
+              <span className="inline-flex items-center rounded-full bg-black px-3 py-1.5 text-sm tracking-[-0.01em] text-white">
+                {eyebrow}
+              </span>
+              <h1 className="mt-6 text-[clamp(2.25rem,4.7vw,58px)] font-normal leading-[1.02] tracking-[-0.02em] text-white">
+                {headline}
+              </h1>
+            </div>
             <HeroCtas variant="photo" secondary={cta} />
           </div>
         </div>
