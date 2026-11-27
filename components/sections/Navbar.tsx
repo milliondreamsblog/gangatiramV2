@@ -7,7 +7,7 @@ import { useState } from "react";
 import { Menu } from "lucide-react";
 import { BricxLogo } from "@/components/BricxLogo";
 import { MegaMenu } from "./MegaMenu";
-import { navMenus, bookACallHref } from "@/content/site";
+import { navMenus, talkToFounderHref } from "@/content/site";
 import { cn } from "@/lib/utils";
 import { hoverFeedback } from "@/lib/feedback";
 
@@ -79,11 +79,14 @@ export function Navbar({ variant = "overlay" }: { variant?: "overlay" | "solid" 
           href={homeHref}
           aria-label="Ganga Tiram home"
           className={cn(
-            "-m-3 flex min-h-11 min-w-11 items-center p-3 md:absolute md:left-1/2 md:m-0 md:min-h-0 md:min-w-0 md:-translate-x-1/2",
+            "-m-3 flex min-h-11 min-w-11 shrink-0 items-center p-3 md:m-0 md:min-h-0 md:min-w-0 lg:absolute lg:left-1/2 lg:-translate-x-1/2",
+            // Centred over the bar from lg; below that the left pills reach the
+            // middle, so it sits in the row between the two groups instead.
             // A pinned bar rides over light bands too (`bg-thrust-grey`,
-            // `#fafafa`), where a bare white logomark disappears. Give it the
-            // same translucent pill the nav items already use.
-            pinned ? "rounded-full bg-black/25 backdrop-blur-md md:px-3 md:py-2" : "md:p-0",
+            // `#fafafa`), where the white wordmark disappears. Give it the
+            // same translucent backing the nav items use, cornered to sit
+            // concentric with the tile.
+            pinned ? "rounded-xl bg-black/25 backdrop-blur-md md:py-1 md:pl-1 md:pr-3" : "md:p-0",
           )}
         >
           <BricxLogo className={solid ? "text-black" : "text-white"} />
@@ -110,14 +113,14 @@ export function Navbar({ variant = "overlay" }: { variant?: "overlay" | "solid" 
             />
           </a>
           <a
-            href={bookACallHref}
+            href={talkToFounderHref}
             onMouseEnter={() => hoverFeedback("cta")}
             className={cn(
               "flex h-8 items-center rounded-full px-3 text-sm font-medium tracking-[-0.01em] backdrop-blur-md transition-transform hover:scale-[1.02]",
               solid ? "bg-black text-white" : "bg-white text-cta-ink",
             )}
           >
-            Dev Deepawali
+            Get the Book
           </a>
         </div>
 

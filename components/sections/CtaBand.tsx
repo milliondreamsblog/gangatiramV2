@@ -3,14 +3,14 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { BricxLogo } from "@/components/BricxLogo";
-import { bookACallHref } from "@/content/site";
+import { talkToFounderHref } from "@/content/site";
 import { hoverFeedback } from "@/lib/feedback";
 import { Container } from "@/components/ui/Container";
 
 /**
  * CtaBand — Figma node 863:12683. A full-bleed sunset-bridge photo with a 40%
  * black scrim; Bricx mark + San Francisco live clock along the top, and the
- * two-tone headline + "Book a call" pill along the bottom. Shared by the
+ * two-tone headline + "Get the Book" pill along the bottom. Shared by the
  * Industry and Service templates.
  */
 export function CtaBand({
@@ -53,11 +53,11 @@ export function CtaBand({
             {headingWhite}
           </h2>
           <a
-            href={bookACallHref}
+            href={talkToFounderHref}
             onMouseEnter={() => hoverFeedback("cta")}
             className="flex h-8 shrink-0 items-center rounded-lg bg-white px-4 text-sm font-medium tracking-[-0.02em] text-cta-ink transition-transform hover:scale-[1.03]"
           >
-            Book a call
+            Get the Book — ₹999
           </a>
         </div>
       </Container>

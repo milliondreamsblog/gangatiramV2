@@ -19,6 +19,15 @@ const nextConfig: NextConfig = {
   // the page unhydrated: visible, but nothing responded to taps. Allow the
   // private LAN ranges so on-device testing works.
   allowedDevOrigins: ["192.168.*.*", "10.*.*.*", "172.16.*.*", "*.local"],
+  // Dev Deepawali (24 Nov 2026) is over; its pages became a journal post and
+  // a case study. /diya is printed on posters as a QR code, so it has to keep
+  // resolving. Temporary (307) so the paths are free for next year's event.
+  async redirects() {
+    return [
+      { source: "/dev-deepawali", destination: "/blogs/dev-deepawali-2026", permanent: false },
+      { source: "/diya", destination: "/blogs/dev-deepawali-2026", permanent: false },
+    ];
+  },
 };
 
 export default nextConfig;

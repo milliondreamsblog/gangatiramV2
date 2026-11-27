@@ -23,9 +23,9 @@ export const faqs = [
       "Printing the book — and the mission it carries. Every order helps fund ghat cleanups, keeps weaver looms running, and pays for the cameras recording her festivals. We publish a monthly account of the work.",
   },
   {
-    question: "What is the Dev Deepawali online gathering?",
+    question: "What was the Dev Deepawali offering?",
     answer:
-      "On 24 November 2026 — Kartik Purnima — Varanasi lights all 84 ghats with lakhs of lamps. Our community gathers online that night — and for ₹10, a priest lights a diya carrying your name on the ghat itself: streamed live, your clip sent within three days, and the same coin cleans the river when the festival ends.",
+      "On 24 November 2026, Kartik Purnima, Varanasi lit its ghats with lakhs of lamps. Our offering let anyone put a name on one of them for ₹10: a priest lights the diya on the ghat, a clip of it goes to your WhatsApp, and the same coin pays to clean the steps after the festival. The full story is in the Journal.",
   },
   {
     question: "Can I join a ghat cleanup in person?",

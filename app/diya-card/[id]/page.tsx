@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 /** One named diya's shareable card. Names are public by design — the same
- *  name already rides the procession on /dev-deepawali. */
+ *  name rode the public name chips on the Dev Deepawali page. */
 export default async function DiyaCardPage({
   params,
 }: {

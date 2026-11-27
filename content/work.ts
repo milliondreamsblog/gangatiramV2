@@ -20,7 +20,7 @@ export const work: WorkItem[] = [
     subtitle: "No festival dies if it is recorded",
     logo: "/work/logos/festivals.svg",
     mockup: "/work/cards/festivals.png",
-    href: "/dev-deepawali",
+    href: "/blogs/dev-deepawali-2026",
     video: "",
     dark: false,
     bg: "#10201c",

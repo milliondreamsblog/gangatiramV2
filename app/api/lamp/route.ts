@@ -9,7 +9,7 @@ import { sendLampEmail } from "@/lib/server/notify";
  * notify fail-soft → record alert flags.
  *
  * Two entry points share this route:
- *   - /dev-deepawali sends the screenshot up front → status "received".
+ *   - /dev-deepawali sent the screenshot up front → status "received".
  *   - /diya (the QR page) saves *before* the UPI app opens, with no proof →
  *     status "awaiting_payment"; /api/lamp/confirm moves it on once paid.
  */

@@ -1,7 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { ArrowUpRight, Check, Copy, Download } from "lucide-react";
+import { wordmarkFont } from "@/components/BricxLogo";
+import { MARK_STEPS_PATH } from "@/components/GangaTiramMark";
 import { DiyaCard, cardColors } from "./DiyaCard";
 
 /**
@@ -11,7 +14,7 @@ import { DiyaCard, cardColors } from "./DiyaCard";
  */
 
 const SHARE_TEXT =
-  "My diya burns on the ghats of Kashi this Dev Deepawali — with my name beside the flame. Put yours on the river: gangatiram.in/dev-deepawali";
+  "My diya was lit on the ghats of Kashi this Dev Deepawali, with my name beside the flame. The story of the night: gangatiram.in/blogs/dev-deepawali-2026";
 
 export function DiyaCardDownload({
   name,
@@ -37,9 +40,11 @@ export function DiyaCardDownload({
     }
   };
 
-  const savePng = () => {
+  const savePng = async () => {
     setSaving(true);
     try {
+      // The canvas only draws faces that have already loaded.
+      await document.fonts.load(`700 70px ${wordmarkFont.style.fontFamily}`);
       const canvas = drawCard(name, diyaNo, issuedOn, dedication);
       canvas.toBlob((blob) => {
         if (blob) {
@@ -75,13 +80,13 @@ export function DiyaCardDownload({
           {copied ? "Copied" : "Copy a line to pass it on"}
         </button>
       </div>
-      <a
-        href="/dev-deepawali"
+      <Link
+        href="/blogs/dev-deepawali-2026"
         className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-black/60 underline-offset-4 hover:underline"
       >
-        Light a lamp of your own — ₹10
+        Read the story of the night
         <ArrowUpRight size={14} />
-      </a>
+      </Link>
     </section>
   );
 }
@@ -141,10 +146,15 @@ function drawCard(
 
   ctx.fillStyle = c.ink;
 
-  // Wordmark + event, top row
-  ctx.font = `86px ${SERIF}`;
+  // Logo + event, top row
+  const MARK = 139;
+  drawMark(ctx, PAD, PAD, MARK);
+  ctx.font = `700 70px ${wordmarkFont.style.fontFamily}`;
   ctx.textAlign = "left";
-  ctx.fillText("Ganga Tiram", PAD, PAD + 66);
+  ctx.textBaseline = "middle";
+  ctx.fillText("Ganga", PAD + MARK + 28, PAD + MARK / 2 - 32);
+  ctx.fillText("Tiram", PAD + MARK + 28, PAD + MARK / 2 + 32);
+  ctx.textBaseline = "alphabetic";
   ctx.textAlign = "right";
   ctx.globalAlpha = 0.8;
   ctx.font = `600 30px ${MONO}`;
@@ -208,6 +218,25 @@ function drawCard(
   ctx.globalAlpha = 1;
 
   return canvas;
+}
+
+/** The Ganga Tiram mark at `size`px, top-left at x/y — mirrors GangaTiramMark. */
+function drawMark(ctx: CanvasRenderingContext2D, x: number, y: number, size: number) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(size / 100, size / 100);
+  ctx.fillStyle = "#fff";
+  ctx.fill(new Path2D("M24 0H76A24 24 0 0 1 100 24V76A24 24 0 0 1 76 100H24A24 24 0 0 1 0 76V24A24 24 0 0 1 24 0Z"));
+  ctx.strokeStyle = "#0a84b0";
+  ctx.lineWidth = 7;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.stroke(new Path2D(MARK_STEPS_PATH));
+  ctx.fillStyle = "#e9a35f";
+  ctx.beginPath();
+  ctx.arc(70.9, 27.9, 7.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
 }
 
 /** Approximate the tracked monospace label look. */

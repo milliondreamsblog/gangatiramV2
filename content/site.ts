@@ -10,8 +10,10 @@ export const whatsappHref = "https://chat.whatsapp.com/DEAiLhWV0Yh3pHhUe8XqwS";
 export const instagramHref = "#instagram";
 export const linkedinHref = "https://www.linkedin.com/in/akshat-darshi-88742b252/";
 
-/** Primary CTA — the first online gathering. */
-export const bookACallHref = "/dev-deepawali";
+/** Secondary CTA, beside "Get the Book": the journal. Dev Deepawali (24 Nov
+ *  2026) used this slot until the event page retired into the journal. */
+export const journalHref = "/blogs";
+export const journalCtaLabel = "Read the Journal";
 /** The printed book — the on-site UPI purchase flow. */
 export const talkToFounderHref = "/buy";
 
@@ -54,8 +56,8 @@ export const navMenus: NavMenu[] = [
     ],
   },
   { label: "FACE", href: "/#work" },
-  { label: "The Book", href: "/buy" },
-  { label: "Dev Deepawali", href: "/dev-deepawali" },
+  { label: "Journal", href: "/blogs" },
+  { label: "Case Studies", href: "/case-studies" },
 ];
 
 export const socials = [
@@ -95,7 +97,9 @@ export const footerColumns = [
   {
     title: "Community",
     links: [
-      { label: "Dev Deepawali — 24 Nov", href: "/dev-deepawali" },
+      { label: "Dev Deepawali 2026", href: "/blogs/dev-deepawali-2026" },
+      { label: "Journal", href: "/blogs" },
+      { label: "Case studies", href: "/case-studies" },
       { label: "WhatsApp circle", href: whatsappHref },
       { label: "Keep a Lamp", href: "/#faq" },
     ],
@@ -104,7 +108,7 @@ export const footerColumns = [
     title: "The Book",
     links: [
       { label: "Get the Book — ₹999", href: "/buy" },
-      { label: "Look inside", href: "/#book" },
+      { label: "Look inside", href: "/#the-book" },
     ],
   },
   {

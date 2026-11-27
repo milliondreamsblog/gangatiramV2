@@ -1,4 +1,4 @@
-import { bookACallHref } from "@/content/site";
+import { journalHref } from "@/content/site";
 
 /**
  * Purple promo bar shown above the navbar on blog + UX-agencies pages
@@ -8,7 +8,7 @@ import { bookACallHref } from "@/content/site";
 export function AnnouncementBar() {
   return (
     <a
-      href={bookACallHref}
+      href={journalHref}
       className="flex min-h-[38px] w-full items-center justify-center gap-2 bg-brand px-4 py-1.5 text-center text-xs font-medium tracking-[-0.01em] text-white transition-opacity hover:opacity-90"
     >
       <span>

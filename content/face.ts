@@ -23,8 +23,8 @@ export const faceWings: FaceWing[] = [
     claim: "No festival dies if it is recorded.",
     body: "A digital 4K archive — the Kumbh Mela and the daily aartis of 84 ghats, filmed before they fade.",
     image: "/work/cards/festivals.png",
-    ctaLabel: "Join Dev Deepawali — 24 Nov",
-    ctaHref: "/dev-deepawali",
+    ctaLabel: "Read: Dev Deepawali 2026",
+    ctaHref: "/blogs/dev-deepawali-2026",
   },
   {
     letter: "A",

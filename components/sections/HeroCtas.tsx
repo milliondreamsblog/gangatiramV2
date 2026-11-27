@@ -1,6 +1,6 @@
 "use client";
 
-import { bookACallHref, talkToFounderHref } from "@/content/site";
+import { journalCtaLabel, journalHref, talkToFounderHref } from "@/content/site";
 import { hoverFeedback } from "@/lib/feedback";
 
 const STYLES = {
@@ -26,7 +26,7 @@ export function HeroCtas({
   secondary,
 }: {
   variant: "home" | "photo" | "light";
-  /** Replaces the white "Dev Deepawali" pill — used on pages that ARE the event. */
+  /** Replaces the white "Read the Journal" pill on pages that need their own second action. */
   secondary?: { label: string; href: string };
 }) {
   const s = STYLES[variant];
@@ -40,11 +40,11 @@ export function HeroCtas({
         Get the Book — ₹999
       </a>
       <a
-        href={secondary?.href ?? bookACallHref}
+        href={secondary?.href ?? journalHref}
         onMouseEnter={() => hoverFeedback("cta")}
         className={s.book}
       >
-        {secondary?.label ?? "Dev Deepawali — 24 Nov"}
+        {secondary?.label ?? journalCtaLabel}
       </a>
     </div>
   );

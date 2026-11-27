@@ -7,7 +7,7 @@ import { createPortal } from "react-dom";
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { X } from "lucide-react";
 import { BricxLogo } from "@/components/BricxLogo";
-import { navMenus, bookACallHref, socials } from "@/content/site";
+import { navMenus, talkToFounderHref, socials } from "@/content/site";
 import { getLenis } from "@/lib/lenis";
 import { cn } from "@/lib/utils";
 import { hoverFeedback } from "@/lib/feedback";
@@ -220,7 +220,7 @@ export function MegaMenu({
           href={homeHref}
           aria-label="Ganga Tiram home"
           onClick={requestClose}
-          className="absolute left-1/2 hidden -translate-x-1/2 md:block"
+          className="hidden shrink-0 md:block lg:absolute lg:left-1/2 lg:-translate-x-1/2"
         >
           <BricxLogo className="text-white" />
         </Link>
@@ -236,11 +236,11 @@ export function MegaMenu({
             <Image src="/nav/chat.svg" alt="" width={16} height={16} />
           </a>
           <a
-            href={bookACallHref}
+            href={talkToFounderHref}
             onMouseEnter={() => hoverFeedback("cta")}
             className="flex h-8 items-center rounded-full bg-white px-3 text-sm font-medium tracking-[-0.01em] text-cta-ink transition-transform hover:scale-[1.02]"
           >
-            Dev Deepawali
+            Get the Book
           </a>
         </div>
       </div>

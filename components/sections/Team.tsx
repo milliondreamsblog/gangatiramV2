@@ -11,7 +11,7 @@ import {
   type MotionValue,
 } from "framer-motion";
 import { teamHeading, teamParagraphs, teamMembers } from "@/content/team";
-import { bookACallHref, talkToFounderHref } from "@/content/site";
+import { journalCtaLabel, journalHref, talkToFounderHref } from "@/content/site";
 import { hoverFeedback } from "@/lib/feedback";
 import { cn } from "@/lib/utils";
 
@@ -249,11 +249,11 @@ export function Team() {
 
         <div className="mt-10 flex flex-wrap items-center gap-2 md:mt-14 md:gap-3">
           <a
-            href={bookACallHref}
+            href={journalHref}
             onMouseEnter={() => hoverFeedback("cta")}
             className="flex min-h-11 items-center rounded-full bg-black px-4 py-2.5 text-sm font-medium text-white transition-transform hover:scale-[1.02] md:px-5 md:text-base"
           >
-            Book a call
+            {journalCtaLabel}
           </a>
           <a
             href={talkToFounderHref}
