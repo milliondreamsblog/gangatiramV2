@@ -9,6 +9,8 @@ export const BOOK_PRICE = 999;
 export const SHIPPING_PRICE = 0;
 export const ORDER_TOTAL = BOOK_PRICE + SHIPPING_PRICE;
 export const LAMP_PRICE = 10;
+export const SEVA_PRICE = 101;
+export const SEVA_UPI_LINK = UPI_QR_PAYLOAD + `&am=${SEVA_PRICE}.00&cu=INR&tn=Gangasagar%20Mela%202027`;
 export const MAX_NAMES = 21;
 
 /** Reference a payer types (or the UPI note carries) so a statement line maps to an offering. */

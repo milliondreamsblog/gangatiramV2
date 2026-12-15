@@ -1,0 +1,50 @@
+.dialog {
+  width: min(440px, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 18px clamp(18px, 5vw, 30px) 26px;
+  background: white;
+  border: 0;
+  border-radius: 24px;
+  color: var(--color-ink);
+  font-size: 15px;
+  line-height: 1.45;
+  overscroll-behavior: contain;
+  overflow: auto;
+}
+.dialog::backdrop { background: rgb(13 11 10 / .57); backdrop-filter: blur(5px); }
+:global(html):has(.dialog[open]) { overflow: hidden; }
+.dialog header, .dialog button, .mobile { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.dialog header { justify-content: space-between; color: var(--color-ink-muted); font-size: 13px; }
+.dialog button { cursor: pointer; font-weight: 500; min-height: 44px; }
+.dialog button:disabled { opacity: .65; cursor: wait; }
+.dialog header button { width: 44px; margin-right: -10px; }
+.dialog h2 { font-size: clamp(25px, 6.7vw, 32px); margin: 8px 0 10px; outline: none; }
+.dialog p { color: var(--color-ink-muted); text-wrap: pretty; }
+.qr { width: min(215px, 57vw); margin: 18px auto 12px; padding: 3px; border: 1px solid var(--color-line); border-radius: 16px; }
+.payee { text-align: center; font-size: 13px; }
+.payee strong { font-weight: 600; }
+.payee button { margin: auto; user-select: text; font-size: 15px; }
+.payee button span { color: var(--color-ink-muted); font-size: 13px; }
+.tip, .receipt { font-size: 14px; background: var(--color-surface-input); padding: 14px 16px; border-radius: 14px; margin: 8px 0 16px; }
+.receipt { margin: 20px 0; }
+.receipt strong { display: block; margin-top: 5px; font-size: 18px; letter-spacing: .03em; }
+.primary, .mobile, .back { width: 100%; border-radius: 999px; margin-top: 12px; }
+.primary, .mobile { color: white; background: var(--color-ink); padding: 13px; font-weight: 500; }
+.mobile { display: none; }
+.primary:hover, .mobile:hover { background: var(--color-ink-muted); }
+.dialog label { display: block; margin-top: 18px; font-weight: 500; }
+.dialog input { width: 100%; display: block; padding: 11px; font-size: 16px; font-weight: 400; border-radius: 10px; border: 1px solid var(--color-line); margin: 6px 0; }
+.dialog input::placeholder { font-size: 13px; }
+.dialog input[type=file] { font-size: 14px; }
+.dialog input::file-selector-button { background: var(--color-surface-hover); padding: 6px 10px; border-radius: 20px; cursor: pointer; margin-right: 8px; }
+.dialog small { font-size: 13px; color: var(--color-ink-muted); font-weight: 400; }
+.dialog form .primary, .receipt + p + button { margin-top: 24px; }
+.dialog .error { font-size: 14px; color: #a1260a; margin-top: 12px; }
+@media (pointer: coarse), (max-width: 740px) {
+  .mobile { display: flex; }
+  .mobile + .primary { background: var(--color-surface-hover); color: var(--color-ink); }
+  .qr { width: min(185px, 55vw); margin: 12px auto 8px; }
+  .dialog { padding-block: 10px 18px; }
+}

@@ -7,6 +7,7 @@ import { createPortal } from "react-dom";
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { X } from "lucide-react";
 import { BricxLogo } from "@/components/BricxLogo";
+import styles from "./Navigation.module.css";
 import { navMenus, talkToFounderHref, socials } from "@/content/site";
 import { getLenis } from "@/lib/lenis";
 import { cn } from "@/lib/utils";
@@ -183,9 +184,9 @@ export function MegaMenu({
       {/* Top bar */}
       <div
         style={{ animationDelay: "40ms" }}
-        className={cn(ENTER, "relative flex w-full max-w-[1800px] items-center justify-between")}
+        className={cn(ENTER, styles.row, "relative flex w-full max-w-[1800px] items-center justify-between")}
       >
-        <div className="flex items-center gap-0.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex flex-wrap items-center gap-0.5 whitespace-nowrap max-[920px]:mx-auto max-[920px]:justify-center">
           {navMenus.map((m) =>
             m.items ? (
               <button
@@ -208,9 +209,13 @@ export function MegaMenu({
                 key={m.label}
                 href={m.href}
                 onClick={requestClose}
-                className="flex min-h-11 items-center rounded-full px-3 text-sm font-medium tracking-[-0.01em] text-white/90 transition-colors hover:bg-white/[0.08] md:min-h-[30px]"
+                className={cn(
+                  "flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-medium tracking-[-0.01em] text-white/90 transition-colors hover:bg-white/[0.08] md:min-h-[30px]",
+                  m.isNew && "bg-white/10 pr-1.5",
+                )}
               >
                 {m.label}
+                {m.isNew && <span className={styles.badge}>New</span>}
               </a>
             ),
           )}
@@ -220,12 +225,12 @@ export function MegaMenu({
           href={homeHref}
           aria-label="Ganga Tiram home"
           onClick={requestClose}
-          className="hidden shrink-0 md:block lg:absolute lg:left-1/2 lg:-translate-x-1/2"
+          className="hidden shrink-0 min-[920px]:block"
         >
           <BricxLogo className="text-white" />
         </Link>
 
-        <div className="hidden items-center gap-0.5 md:flex">
+        <div className="hidden items-center gap-0.5 min-[920px]:flex">
           <a
             href="https://chat.whatsapp.com/DEAiLhWV0Yh3pHhUe8XqwS"
             target="_blank"

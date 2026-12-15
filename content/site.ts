@@ -23,12 +23,14 @@ export type NavItem = { label: string; href: string; description?: string };
 
 export type NavMenu = {
   label: string;
+  isNew?: boolean;
+  hidden?: boolean;
   href?: string;
   layout?: "detail" | "grid" | "list";
   items?: NavItem[];
 };
 
-export const navMenus: NavMenu[] = [
+const configuredNavMenus: NavMenu[] = [
   {
     label: "The Journey",
     layout: "detail",
@@ -55,10 +57,13 @@ export const navMenus: NavMenu[] = [
       },
     ],
   },
+  { label: "Gangasagar Mela", href: "/gangasagar", isNew: true },
   { label: "FACE", href: "/#work" },
-  { label: "Journal", href: "/blogs" },
-  { label: "Case Studies", href: "/case-studies" },
+  { label: "Journal", href: "/blogs", hidden: true },
+  { label: "Case Studies", href: "/case-studies", hidden: true },
 ];
+
+export const navMenus = configuredNavMenus.filter((item) => !item.hidden);
 
 export const socials = [
   { label: "Instagram", href: instagramHref },

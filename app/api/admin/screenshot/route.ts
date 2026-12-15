@@ -6,14 +6,16 @@ export async function GET(request: Request): Promise<Response> {
 
   const url = new URL(request.url);
   const id = Number(url.searchParams.get("id"));
-  const kind = url.searchParams.get("kind") === "lamp" ? "lamp" : "order";
+  const kind = url.searchParams.get("kind");
   if (!Number.isInteger(id) || id <= 0) {
     return json({ ok: false, error: "Invalid order id." }, 400);
   }
 
   try {
     const sql = getSql();
-    const rows = (await (kind === "lamp"
+    const rows = (await (kind === "gangasagar"
+      ? sql`SELECT screenshot, screenshot_mime, screenshot_filename FROM gangasagar_offerings WHERE id = ${id}`
+      : kind === "lamp"
       ? sql`SELECT screenshot, screenshot_mime, screenshot_filename FROM lamp_offerings WHERE id = ${id}`
       : sql`SELECT screenshot, screenshot_mime, screenshot_filename FROM book_orders WHERE id = ${id}`)) as {
       screenshot: unknown;

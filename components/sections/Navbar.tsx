@@ -7,6 +7,7 @@ import { useState } from "react";
 import { Menu } from "lucide-react";
 import { BricxLogo } from "@/components/BricxLogo";
 import { MegaMenu } from "./MegaMenu";
+import styles from "./Navigation.module.css";
 import { navMenus, talkToFounderHref } from "@/content/site";
 import { cn } from "@/lib/utils";
 import { hoverFeedback } from "@/lib/feedback";
@@ -21,9 +22,8 @@ import { hoverFeedback } from "@/lib/feedback";
  * MegaMenu's `z-50` — the takeover renders its own nav row, so a bar above it
  * would show two.
  *
- * Clicking Services / Industries / Resources opens the full-screen MegaMenu
- * takeover; Portfolio is a plain link. On mobile the mega items become
- * accordions in the drawer.
+ * The new campaign stays visible beside the logo on narrow screens.
+ * The menu button opens the full list of destinations.
  */
 export function Navbar({ variant = "overlay" }: { variant?: "overlay" | "solid" | "fixed" }) {
   const [menu, setMenu] = useState<string | null>(null); // open full-screen mega menu
@@ -51,9 +51,8 @@ export function Navbar({ variant = "overlay" }: { variant?: "overlay" | "solid" 
             : "absolute inset-x-0 top-0 z-30",
       )}
     >
-      <nav className="mx-auto flex w-full max-w-[1800px] items-center justify-between px-4 py-4 md:px-10">
-        {/* Left: nav (desktop) — categories open the full-screen mega menu */}
-        <div className="hidden items-center gap-0.5 md:flex">
+      <nav className={cn(styles.row, "mx-auto flex w-full max-w-[1800px] items-center justify-between px-4 py-4 max-[360px]:px-2 min-[920px]:px-10")}>
+        <div className="flex items-center gap-0.5 whitespace-nowrap">
           {navMenus.map((m) =>
             m.items ? (
               <button
@@ -62,13 +61,16 @@ export function Navbar({ variant = "overlay" }: { variant?: "overlay" | "solid" 
                 aria-haspopup="dialog"
                 aria-expanded={menu === m.label}
                 onClick={() => setMenu((v) => (v === m.label ? null : m.label))}
-                className={pill}
+                className={cn(pill, "max-[920px]:hidden")}
               >
                 {m.label}
               </button>
             ) : (
-              <a key={m.label} href={m.href} className={pill}>
+              <a key={m.label} href={m.href} className={cn(pill, m.isNew
+                ? "gap-1.5 pr-1.5 max-[920px]:h-9 max-[920px]:text-[13px] max-[360px]:gap-1 max-[360px]:pl-2 max-[360px]:text-xs"
+                : "max-[920px]:hidden")}>
                 {m.label}
+                {m.isNew && <span className={styles.badge}>New</span>}
               </a>
             ),
           )}
@@ -79,21 +81,19 @@ export function Navbar({ variant = "overlay" }: { variant?: "overlay" | "solid" 
           href={homeHref}
           aria-label="Ganga Tiram home"
           className={cn(
-            "-m-3 flex min-h-11 min-w-11 shrink-0 items-center p-3 md:m-0 md:min-h-0 md:min-w-0 lg:absolute lg:left-1/2 lg:-translate-x-1/2",
-            // Centred over the bar from lg; below that the left pills reach the
-            // middle, so it sits in the row between the two groups instead.
+            "flex min-h-11 min-w-11 shrink-0 items-center max-[920px]:order-first md:min-h-0 md:min-w-0",
             // A pinned bar rides over light bands too (`bg-thrust-grey`,
             // `#fafafa`), where the white wordmark disappears. Give it the
             // same translucent backing the nav items use, cornered to sit
             // concentric with the tile.
-            pinned ? "rounded-xl bg-black/25 backdrop-blur-md md:py-1 md:pl-1 md:pr-3" : "md:p-0",
+            pinned && "rounded-xl bg-black/25 backdrop-blur-md md:py-1 md:pl-1 md:pr-3",
           )}
         >
           <BricxLogo className={solid ? "text-black" : "text-white"} />
         </Link>
 
         {/* Right: contact + CTA (desktop) */}
-        <div className="hidden items-center gap-0.5 md:flex">
+        <div className="hidden items-center gap-0.5 min-[920px]:flex">
           <a
             href="https://chat.whatsapp.com/DEAiLhWV0Yh3pHhUe8XqwS"
             target="_blank"
@@ -132,7 +132,7 @@ export function Navbar({ variant = "overlay" }: { variant?: "overlay" | "solid" 
           aria-expanded={Boolean(menu)}
           onClick={() => setMenu(firstMega)}
           className={cn(
-            "grid size-11 place-items-center rounded-full backdrop-blur-md md:hidden",
+            "grid size-11 shrink-0 place-items-center rounded-full backdrop-blur-md min-[920px]:hidden",
             solid ? "bg-surface text-black" : "bg-black/25 text-white",
           )}
         >

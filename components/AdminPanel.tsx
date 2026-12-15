@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
+import { SevaReview, type SevaRecord } from "./SevaReview";
 
 type Order = {
   id: number;
@@ -50,7 +51,7 @@ type Lamp = {
   created_at: string;
 };
 
-type Tab = "orders" | "lamps" | "volunteers" | "contributions";
+type Tab = "orders" | "seva" | "lamps" | "volunteers" | "contributions";
 
 const ORDER_TOTAL = 999;
 const LAMP_PRICE = 10;
@@ -87,6 +88,7 @@ export function AdminPanel() {
   const [tab, setTab] = useState<Tab>("orders");
   const [orders, setOrders] = useState<Order[]>([]);
   const [lamps, setLamps] = useState<Lamp[]>([]);
+  const [seva, setSeva] = useState<SevaRecord[] | null>(null);
   const [volunteers, setVolunteers] = useState<Volunteer[]>([]);
   const [contributions, setContributions] = useState<Contribution[]>([]);
   const [loading, setLoading] = useState(false);
@@ -96,7 +98,6 @@ export function AdminPanel() {
   const [busyId, setBusyId] = useState<number | null>(null);
 
   const loadData = useCallback(async () => {
-    setLoading(true);
     try {
       const res = await fetch("/api/admin/data");
       if (res.status === 401) {
@@ -107,6 +108,7 @@ export function AdminPanel() {
       if (data.ok) {
         setOrders(data.orders ?? []);
         setLamps(data.lamps ?? []);
+        setSeva(data.seva ?? null);
         setVolunteers(data.volunteers ?? []);
         setContributions(data.contributions ?? []);
         setAuthed(true);
@@ -141,6 +143,7 @@ export function AdminPanel() {
     setAuthed(false);
     setOrders([]);
     setLamps([]);
+    setSeva(null);
     setVolunteers([]);
     setContributions([]);
   };
@@ -296,6 +299,7 @@ export function AdminPanel() {
 
   const tabs: { key: Tab; label: string; count: number }[] = [
     { key: "orders", label: "Book Orders", count: orders.length },
+    { key: "seva", label: "Gangasagar", count: seva?.length ?? 0 },
     { key: "lamps", label: "Diya Offerings", count: lamps.length },
     { key: "volunteers", label: "Volunteers", count: volunteers.length },
     { key: "contributions", label: "Contributions", count: contributions.length },
@@ -307,7 +311,7 @@ export function AdminPanel() {
         <h1 className="font-serif text-3xl tracking-tight">Ganga Tiram — Admin</h1>
         <div className="flex items-center gap-2">
           <button
-            onClick={loadData}
+            onClick={() => { setLoading(true); void loadData(); }}
             className="min-h-10 rounded-full bg-black/5 px-5 text-sm font-medium transition-colors hover:bg-black/10"
           >
             {loading ? "Refreshing…" : "Refresh"}
@@ -321,7 +325,7 @@ export function AdminPanel() {
         </div>
       </div>
 
-      <div className="mb-6 flex gap-2">
+      <div className="mb-6 flex flex-wrap gap-2">
         {tabs.map((t) => (
           <button
             key={t.key}
@@ -342,6 +346,9 @@ export function AdminPanel() {
         ))}
       </div>
 
+      {tab === "seva" && (seva
+        ? <SevaReview records={seva} refresh={loadData} />
+        : <p>Gangasagar submissions couldn’t load. Please refresh.</p>)}
       {tab === "orders" && (
         <>
           {/* Stats */}

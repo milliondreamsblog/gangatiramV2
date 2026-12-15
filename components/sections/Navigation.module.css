@@ -1,0 +1,38 @@
+/* Keep the wordmark centred until the longer navigation needs the space. */
+@media (min-width: 920px) {
+  .row {
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+    column-gap: 20px;
+  }
+  .row > div:first-child { justify-self: start; }
+  .row > div:nth-child(3) { justify-self: end; }
+}
+
+.badge {
+  padding: 0 6px;
+  border-radius: 999px;
+  color: #252b36;
+  background:
+    linear-gradient(110deg, transparent 39%, #fff 50%, transparent 61%) 150% 0 / 240% 100% no-repeat,
+    linear-gradient(155deg, #fff 4%, #c2c9d4 50%, #f6f8fb 95%);
+  box-shadow: inset 0 0 0 1px #fff9, 0 1px 3px #131e3140;
+  font-size: 10px;
+  line-height: 18px;
+  font-weight: 750;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .badge { animation: sheen 2.3s ease-in-out 2; }
+  a:is(:hover, :focus-visible) .badge { animation: highlight 1s ease-in-out; }
+}
+
+@keyframes sheen {
+  55%, 100% { background-position: -50% 0, 0 0; }
+}
+
+@keyframes highlight {
+  to { background-position: -50% 0, 0 0; }
+}

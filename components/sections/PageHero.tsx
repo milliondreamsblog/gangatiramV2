@@ -197,7 +197,7 @@ function HomeHero() {
           </div>
 
           {/* Right: CTAs */}
-          <HeroCtas variant="home" />
+          <HeroCtas variant="home" secondary={{ label: "Gangasagar Mela", href: "/gangasagar" }} />
         </div>
 
         {/* Divider + city clocks */}
